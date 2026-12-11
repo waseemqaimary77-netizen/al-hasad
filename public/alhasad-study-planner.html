@@ -49,7 +49,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--ln);border-
 .me{outline:2px solid var(--gold)}.rk{width:24px;text-align:center;font-weight:800;color:var(--mu)}
 .auth{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:20px;max-width:420px;margin:0 auto;text-align:center}
 .auth>img{width:120px;height:120px;margin:0 auto 8px}
-.toast{position:fixed;inset-inline:16px;top:calc(12px + env(safe-area-inset-top,0px));background:var(--g);color:#fff;padding:12px;border-radius:12px;text-align:center;z-index:50;font-weight:700}
+.toast{position:fixed;inset-inline:16px;top:calc(12px + env(safe-area-inset-top,0px));background:var(--g);color:#fff;padding:12px;border-radius:12px;text-align:center;z-index:50;font-weight:700}.toast.warn{background:var(--red)}
 .err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
 .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat div{text-align:center;background:var(--bg);border-radius:12px;padding:10px 4px;font-size:12px}.stat b{display:block;font-size:19px;color:var(--g)}
 .dots span{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--ln);margin-inline-end:5px}.dots span.on{background:var(--gold)}
@@ -92,6 +92,36 @@ main>*{animation:up .4s ease both}main>*:nth-child(2){animation-delay:.05s}main>
 .rt{font-size:14px;opacity:.9;animation:up .7s 1.1s both}.ru .ay{color:#fff;animation:up .7s 1.3s both}.ru .as{animation:up .7s 1.3s both}
 .ru .btn{margin-top:18px;background:var(--c);color:#1a1405;min-width:160px;animation:up .6s 1.6s both}
 .ladder{cursor:pointer}
+.hbtn{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;padding:7px 10px;cursor:pointer;font-size:15px;display:flex;align-items:center;gap:4px;font-weight:700}
+.duel-card{background:linear-gradient(135deg,#0f5a3a,#1b6e49);color:#fff;border:1.5px solid var(--gold);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.duel-card .mu{color:rgba(255,255,255,.85)}.duel-btn{background:var(--gold);color:#1d2b24;border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;white-space:nowrap}
+.fenv{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));color:#fff;overflow-y:auto;transition:background .7s ease}
+.fenv[data-ft="night"]{background:radial-gradient(circle at 50% 24%,#143d2c 0%,#0b1a24 55%,#050a0f 100%)}
+.fenv[data-ft="library"]{background:radial-gradient(circle at 50% 10%,rgba(232,184,75,.28) 0%,rgba(28,36,24,.96) 46%,#10120c 100%)}
+.fenv[data-ft="rain"]{background:linear-gradient(180deg,#0f2027 0%,#1b353c 55%,#0e1d19 100%)}
+.fenv[data-ft="forest"]{background:radial-gradient(circle at 50% 30%,#1b4d37 0%,#0c281c 62%,#05130d 100%)}
+.fenv-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fp{position:absolute;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 8px rgba(243,215,122,.7);animation:ffloat 7s ease-in-out infinite}
+@keyframes ffloat{0%,100%{transform:translateY(0) scale(.85);opacity:.25}50%{transform:translateY(-22px) scale(1.2);opacity:.85}}
+.fr{position:absolute;width:1.5px;height:26px;background:linear-gradient(transparent,rgba(255,255,255,.45));animation:frain 1.1s linear infinite}
+@keyframes frain{0%{transform:translateY(-40px) translateX(10px);opacity:0}20%{opacity:.6}100%{transform:translateY(105vh) translateX(-25px);opacity:0}}
+.fenv-in{position:relative;z-index:2;max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:space-between}
+.fenv-top{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.fchip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:99px;padding:6px 11px;font-size:12px;cursor:pointer;backdrop-filter:blur(6px)}
+.fchip.on{background:var(--gold);color:#1d2b24;border-color:var(--gold);font-weight:700}
+.fenv-duel{background:rgba(255,255,255,.1);border:1px solid rgba(243,215,122,.5);border-radius:16px;padding:10px 14px;backdrop-filter:blur(8px)}
+.fenv .ring svg circle:first-child{stroke:rgba(255,255,255,.18)}
+.fenv .strip .sg{background:rgba(255,255,255,.14)}
+.fenv .dots span{background:rgba(255,255,255,.2)}
+.fenv .ayah{background:rgba(255,255,255,.08);border-color:rgba(243,215,122,.45);margin:0}
+.fenv .ay{color:#fff;font-size:19px;line-height:1.85}
+.fenv .btn.alt{color:#fff;border-color:rgba(255,255,255,.45)}
+.chat-box{height:82vh;display:flex;flex-direction:column}
+.chat-list{flex:1;overflow-y:auto;padding:4px 2px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.msg{background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:9px 12px}
+.msg.mine{border-inline-start:3px solid var(--g);background:rgba(15,90,58,.08)}
+.msg-h{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:3px}
+.chat-bar{display:flex;gap:8px;margin-top:10px;align-items:center}.chat-bar input{flex:1}
 </style>
 </head>
 <body>
@@ -147,8 +177,12 @@ async function fbReq(p,opt={}){
     throw fbErr("network","تعذّر الاتصال بالخادم، تأكد من الإنترنت");
   }finally{clearTimeout(tm)}
 }
+const svNow=()=>FB_BASE?{".sv":"timestamp"}:Date.now();
+const resolveSv=v=>Array.isArray(v)?v.map(resolveSv):v&&typeof v==="object"?(v[".sv"]==="timestamp"?Date.now():Object.fromEntries(Object.entries(v).map(([k,val])=>[k,resolveSv(val)]))):v;
 const db={async get(p){if(FB_BASE)return fbReq(p);const o=JSON.parse(S.get("sh_db")||"{}");return p.split("/").reduce((a,k)=>a&&a[k],o)||null},
-async put(p,v,extra={}){if(FB_BASE){const body=JSON.stringify(v);const opt={method:"PUT",headers:{"Content-Type":"application/json"},body};if(extra.keepalive&&body.length<60000)opt.keepalive=true;return fbReq(p,opt)}const o=JSON.parse(S.get("sh_db")||"{}");const ks=p.split("/");let c=o;ks.slice(0,-1).forEach(k=>c=c[k]=c[k]||{});c[ks.at(-1)]=v;S.set("sh_db",JSON.stringify(o));return v}};
+async put(p,v,extra={}){if(FB_BASE){const body=JSON.stringify(v);const opt={method:"PUT",headers:{"Content-Type":"application/json"},body};if(extra.keepalive&&body.length<60000)opt.keepalive=true;return fbReq(p,opt)}const rv=resolveSv(v),o=JSON.parse(S.get("sh_db")||"{}");const ks=p.split("/");let c=o;ks.slice(0,-1).forEach(k=>c=c[k]=c[k]||{});c[ks.at(-1)]=rv;S.set("sh_db",JSON.stringify(o));return rv},
+async patch(p,v,extra={}){if(FB_BASE){const body=JSON.stringify(v);const opt={method:"PATCH",headers:{"Content-Type":"application/json"},body};if(extra.keepalive&&body.length<60000)opt.keepalive=true;return fbReq(p,opt)}const rv=resolveSv(v),o=JSON.parse(S.get("sh_db")||"{}");const ks=p.split("/");let c=o;ks.slice(0,-1).forEach(k=>c=c[k]=c[k]||{});c[ks.at(-1)]=Object.assign({},c[ks.at(-1)]||{},rv);S.set("sh_db",JSON.stringify(o));return c[ks.at(-1)]},
+async del(p,extra={}){if(FB_BASE){const opt={method:"DELETE"};if(extra.keepalive)opt.keepalive=true;return fbReq(p,opt)}const o=JSON.parse(S.get("sh_db")||"{}");const ks=p.split("/");let c=o;for(let i=0;i<ks.length-1;i++){if(!c[ks[i]])return null;c=c[ks[i]]}delete c[ks.at(-1)];S.set("sh_db",JSON.stringify(o));return null}};
 let U=null,tab="tasks",flt="open",lbMode="week",lbGrade="all",pend="",pushT=0,pushing=false,pushAgain=false,lastNetErr=0,wasOffline=false;
 const normEmail=e=>String(e||"").trim().toLowerCase();
 const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
@@ -184,7 +218,7 @@ function save(sync=true){if(!U)return;if(sync){U.updatedAt=Date.now();if(FB_BASE
 async function push(strict=false,keepalive=false){if(!U||!U.k)return true;if(!FB_BASE){S.set("sh_dirty","");return true}if(pushing){pushAgain=true;return false}pushing=true;clearTimeout(pushT);try{ensure();const{name,grade,points,min,streak,wk}=U;const prof={name:String(name).slice(0,59),grade:String(grade),points:Number(points)||0,min:Number(min)||0,streak:Number(streak)||0,wk};const dat={tasks:U.tasks,goals:U.goals,dT:U.dT,email:U.email||"",last:U.last||"",tr:U.tr??tierIdx(U.points),updatedAt:U.updatedAt||Date.now()};await Promise.all([db.put("profiles/"+U.k,prof,{keepalive}),db.put("data/"+U.k,dat,{keepalive})]);S.set("sh_dirty","");if(wasOffline){wasOffline=false;toast("عاد الاتصال بالإنترنت — تمت مزامنة بياناتك ✓")}return true}catch(e){S.set("sh_dirty","1");if(e&&e.code==="offline")wasOffline=true;if(strict)throw e;const now=Date.now();if(now-lastNetErr>20000){lastNetErr=now;toast(e&&e.code==="offline"?"لا يوجد اتصال بالإنترنت — تم حفظ تغييراتك محلياً وستُرفع تلقائياً عند عودة الاتصال":"تعذّرت المزامنة مع السحابة حالياً — تم الحفظ محلياً",true)}return false}finally{pushing=false;if(pushAgain){pushAgain=false;if(!keepalive)push()}}}
 window.addEventListener("online",()=>{if(FB_BASE&&U&&S.get("sh_dirty")==="1")push()});
 window.addEventListener("offline",()=>{wasOffline=true;if(FB_BASE&&U)toast("انقطع الاتصال بالإنترنت — ستُحفظ تغييراتك محلياً حتى يعود الاتصال",true)});
-window.addEventListener("pagehide",()=>{if(FB_BASE&&U&&S.get("sh_dirty")==="1"&&navigator.onLine!==false)push(false,true)});
+window.addEventListener("pagehide",()=>{if(duel&&ts.ph==="focus")leaveDuel(true);if(searchingQ&&U&&U.k)db.del("queue/"+U.k,{keepalive:true}).catch(()=>{});if(FB_BASE&&U&&S.get("sh_dirty")==="1"&&navigator.onLine!==false)push(false,true)});
 function award(p,m){ensure();const t=day(),y=day(new Date(Date.now()-864e5));if(U.last!==t){U.streak=U.last===y?U.streak+1:1;U.last=t}const before=tierIdx(U.points);U.points+=p;U.wk.pts+=p;U.min+=m;U.wk.min+=m;const now=tierIdx(U.points);if(now>(U.tr??before)){U.tr=now;setTimeout(()=>rankUp(TIERS[now]),1700)}save();hdr()}
 const ic={tasks:'<path d="M9 11l3 3 8-8M4 12v7a1 1 0 001 1h14"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',goals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',lb:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>'};
 /* ===== الدخول ===== */
@@ -219,7 +253,7 @@ else{if(!a||a!==h)return authView(mode,"البريد الإلكتروني أو �
 const[p1,d1]=await Promise.all([db.get("profiles/"+k),db.get("data/"+k)]);U={k,email:em,name:(p1&&p1.name)||em.split("@")[0],grade:(p1&&p1.grade)||ALL_GR[0],points:0,min:0,streak:0,last:"",...(p1||{}),...(d1||{})};const oldD=U.dT&&U.dT.d,oldW=U.wk&&U.wk.id;ensure();const changed=oldD!==U.dT.d||oldW!==U.wk.id||!p1;S.set("sh_session",k);save(changed);shell();return}
 }catch(e){const msg=e&&e.code==="offline"?"لا يوجد اتصال بالإنترنت، تأكد من الشبكة وحاول مجدداً":e&&e.code==="timeout"?"الاتصال بالخادم بطيء أو متقطع، حاول مجدداً":e&&(e.code==="denied"||e.status===401||e.status===403)?(reg?"هذا البريد الإلكتروني مسجّل مسبقاً أو قواعد Firebase ترفض الكتابة":"رفضت قاعدة البيانات القراءة — تأكد من قواعد Firebase"):e&&e.status===404?"رابط قاعدة البيانات FB_URL غير صحيح":"تعذّر الاتصال بالخادم، تأكد من الإنترنت وحاول مجدداً";return authView(mode,msg,st)}}}
 /* ===== الهيكل ===== */
-function hdr(){const h=document.getElementById('hd');if(!h)return;const t=tier(U.points);h.innerHTML=`<img src="${LOGO}" alt=""><div class="grow"><b>${greet()} ${esc(U.name.split(' ')[0])} 👋</b><small>${esc(U.grade)} • 🔥 ${U.streak} يوم</small></div><div class="pts">${badge(t,34)}<div><b>${U.points}</b><br>${t.n}</div></div>`}
+function hdr(){const h=document.getElementById('hd');if(!h)return;const t=tier(U.points);h.innerHTML=`<img src="${LOGO}" alt=""><div class="grow"><b>${greet()} ${esc(U.name.split(' ')[0])} 👋</b><small>${esc(U.grade)} • 🔥 ${U.streak} يوم</small></div><button class="hbtn" id="openChat" aria-label="دردشة الطلاب">💬</button><div class="pts">${badge(t,34)}<div><b>${U.points}</b><br>${t.n}</div></div>`;const cb=$('openChat');if(cb)cb.onclick=()=>chatV()}
 function shell(){
 app.innerHTML=`<header id="hd"></header><main id="v"></main><nav>${[['tasks','المهام'],['timer','التركيز'],['goals','الأهداف'],['lb','الصدارة'],['me','حسابي']].map(([k,l])=>`<button data-t="${k}" class="${tab===k?'on':''}"><svg viewBox="0 0 24 24">${ic[k]}</svg>${l}</button>`).join('')}</nav>`;hdr();
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;shell()});
@@ -231,13 +265,14 @@ function addTask(){const t=day();sheet(`<h2>مهمة جديدة</h2><label>ال�
 function tasksV(){
 ensure();const t=day();let L=U.tasks.filter(x=>flt==='done'?x.done:flt==='today'?!x.done&&x.due<=t:flt==='high'?!x.done&&x.pr==='high':!x.done);
 L.sort((a,b)=>PO[a.pr]-PO[b.pr]||a.due.localeCompare(b.due));
-v.innerHTML=verseCard(ayah(dayIdx()))+`<div class="card row"><div class="grow"><b>نقاط المهام اليوم</b><div class="mu">تُحتسب أول ${TASK_LIMIT} مهام تنجزها فقط (+${TASK_PTS} لكل مهمة)</div></div><div class="dots">${[0,1,2].map(i=>`<span class="${i<U.dT.n?'on':''}"></span>`).join('')}</div></div><button class="card btn alt w" id="tp" style="display:block;text-align:start">💡 النصائح الخمس لإنجاز المهام (من درس اللغة الإنجليزية)</button>
+v.innerHTML=verseCard(ayah(dayIdx()))+`<div class="duel-card row"><div class="grow"><b>⚔️ مواجهة التركيز المباشرة</b><div class="mu">نافس طالباً من أي صف، ومن يصمد أكثر يفوز بالنقاط!</div></div><button class="duel-btn" id="goDuel">ابدأ مواجهة</button></div>`+
+`<div class="card row"><div class="grow"><b>نقاط المهام اليوم</b><div class="mu">تُحتسب أول ${TASK_LIMIT} مهام تنجزها فقط (+${TASK_PTS} لكل مهمة)</div></div><div class="dots">${[0,1,2].map(i=>`<span class="${i<U.dT.n?'on':''}"></span>`).join('')}</div></div><button class="card btn alt w" id="tp" style="display:block;text-align:start">💡 النصائح الخمس لإنجاز المهام (من درس اللغة الإنجليزية)</button>
 <div class="chips">${[['open','المفتوحة'],['high','الأهم أولاً'],['today','اليوم'],['done','المنجزة']].map(([k,l])=>`<button class="chip ${flt===k?'on':''}" data-f="${k}">${l}</button>`).join('')}</div>`+
 (L.length?L.map(x=>`<div class="card task ${x.pr} ${x.done?'done':''}"><button class="ck ${x.done?'on':''}" data-d="${x.id}">${x.done?'✓':''}</button><div class="grow"><div class="tt">${esc(x.title)}</div><div class="mu">${esc(x.subj||'عام')} • ${PR[x.pr]} • ${x.due===t?'اليوم':x.due} • ${x.min} د</div></div><button class="x" data-x="${x.id}">×</button></div>`).join(''):`<div class="card mu" style="text-align:center;padding:30px">لا توجد مهام هنا.<br>اضغط + لإضافة مهمة جديدة</div>`)+`<button class="fab" id="add">+</button>`;
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=b.dataset.f;tasksV()});
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=U.tasks.find(x=>x.id===b.dataset.d);if(k.done)return;k.done=true;ensure();let pts=0;if(U.dT.n<TASK_LIMIT){U.dT.n++;pts=TASK_PTS;award(pts,0)}save();b.classList.add('on','pop');b.textContent='✓';const r=b.getBoundingClientRect();celebrate({x:r.left+r.width/2,y:r.top+r.height/2,pts,msg:'أنجزت المهمة! 👏'});if(!pts)toast('اكتمل حد نقاط المهام اليومي (3/3) — أحسنت!');const c=b.closest('.task');setTimeout(()=>{c.style.maxHeight=c.offsetHeight+'px';c.offsetHeight;c.classList.add('out')},650);setTimeout(tasksV,1150)});
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{U.tasks=U.tasks.filter(x=>x.id!==b.dataset.x);save();tasksV()});
-add.onclick=addTask;tp.onclick=tipsV}
+$('goDuel').onclick=startMatch;add.onclick=addTask;tp.onclick=tipsV}
 /* ===== درس الإنجليزية: النصائح الخمس ===== */
 const TIPS=[
 ['Just do it!','ابدأ الآن','We often invent reasons to put off what we should do. Notice your own excuses, because the perfect moment never comes. Start now, and it will probably feel easier than you expected.','نختلق الأعذار كثيراً لنؤجّل ما يجب فعله. انتبه لأعذارك، فالوقت المثالي لا يأتي أبداً. ابدأ الآن وسيبدو الأمر أسهل مما توقعت.',[['excuses','أعذار'],['avoid','يتجنّب'],['habit','عادة'],['aware','مدرك']],'ابدأ أول مهمة الآن',()=>addTask()],
@@ -247,35 +282,207 @@ const TIPS=[
 ['One step at a time','خطوة خطوة','Your brain cannot perform on command. Do not stay too long on one task, and notice when you are slowing down. Break big jobs into smaller parts, and reward yourself with something enjoyable after each one.','دماغك لا يعمل عند الطلب. لا تبقَ طويلاً على مهمة واحدة، وانتبه عندما يبدأ أداؤك بالتباطؤ. قسّم المهام الكبيرة إلى أجزاء أصغر، وكافئ نفسك بشيء ممتع بعد كل جزء.',[['on demand','عند الطلب'],['recognise','يدرك'],['manage','يتعامل مع'],['reward','يكافئ']],'قسّم هدفاً إلى خطوات',()=>{tab='goals';shell();setTimeout(addGoal,50)}]];
 function tipsV(){const s=sheet('<h2>Time Management — إدارة الوقت</h2><div class="mu" style="margin:-6px 2px 12px">5 نصائح من درس اللغة الإنجليزية لإنجاز مهامك</div>'+TIPS.map((x,i)=>`<div class="card tip"><h3 style="direction:ltr;text-align:left">Tip ${i+1}: ${x[0]}<span class="mu" style="display:block;direction:rtl;text-align:start">${x[1]}</span></h3><p style="direction:ltr;text-align:left">${esc(x[2])}</p><details style="direction:rtl;text-align:start"><summary>الترجمة العربية</summary><p>${x[3]}</p></details><div class="voc">${x[4].map(w=>`<span>${w[0]} · ${w[1]}</span>`).join('')}</div>${x[5]?`<button class="btn s" data-i="${i}">${x[5]}</button>`:''}</div>`).join('')+'<div class="mu" style="text-align:center">فكرة المشروع الأصلية: وسيم القيمري وأكرم عواد – إشراف المعلمة ريناد مرار</div>');
 s.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{s.remove();TIPS[b.dataset.i][6]()})}
-/* ===== التركيز (بومودورو: 25 تركيز + 5 راحة) ===== */
-const FOCUS=1500,BREAK=300,RC=2*Math.PI*100,$=i=>document.getElementById(i);
-let ts={ph:'idle',end:0,last:0,n:0,iv:null},wl=null;
+/* ===== التركيز (بيئة تركيز متكاملة: 30 د تركيز + 5 د راحة + مواجهات) ===== */
+const FOCUS=1800,BREAK=300,RC=2*Math.PI*100,$=i=>document.getElementById(i);
+const F_THEMES=[{id:'night',n:'ليلة هادئة',ic:'🌌'},{id:'library',n:'مكتبة الحصاد',ic:'📚'},{id:'rain',n:'مطر هادئ',ic:'🌧️'},{id:'forest',n:'نسيم الطبيعة',ic:'🌿'}];
+const F_SOUNDS=[{id:'none',n:'🔇 صامت'},{id:'rain',n:'🌧️ مطر'},{id:'forest',n:'🌿 نسيم'},{id:'brown',n:'🌊 تركيز عميق'}];
+let fTheme=S.get('sh_ft')||'night',fSound=S.get('sh_fs')||'none';
+let ts={ph:'idle',end:0,last:0,n:0,iv:null},wl=null,actx=null,ambNode=null;
+let duel=null,duelIv=0,searchingQ=false,matchIv=0;
 const tleft=()=>Math.max(0,Math.ceil((ts.end-Date.now())/1000)),nextPts=()=>20+10*ts.n;
+const fmtSec=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function stopAudio(){try{if(ambNode){ambNode.src&&ambNode.src.stop();ambNode.lfo&&ambNode.lfo.stop();ambNode.gain&&ambNode.gain.disconnect();ambNode=null}}catch(e){ambNode=null}}
+function setSound(mode){
+  fSound=mode;S.set('sh_fs',mode);
+  if(mode==='none'||ts.ph!=='focus'){stopAudio();return updateEnvControls()}
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!actx)actx=new AC();if(actx.state==='suspended')actx.resume();
+    stopAudio();
+    const sr=actx.sampleRate,len=sr*2,buf=actx.createBuffer(1,len,sr),d=buf.getChannelData(0);
+    let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+0.03*w)/1.03;d[i]=mode==='rain'?w*0.25+last*2.2:last*3.2}
+    const src=actx.createBufferSource();src.buffer=buf;src.loop=true;
+    const flt=actx.createBiquadFilter();flt.type=mode==='rain'?'bandpass':'lowpass';flt.frequency.value=mode==='rain'?950:mode==='forest'?420:220;if(mode==='rain')flt.Q.value=0.6;
+    const g=actx.createGain();g.gain.value=mode==='rain'?0.09:0.14;
+    let lfo=null;if(mode==='forest'){lfo=actx.createOscillator();const lg=actx.createGain();lfo.frequency.value=0.14;lg.gain.value=140;lfo.connect(lg);lg.connect(flt.frequency);lfo.start()}
+    src.connect(flt);flt.connect(g);g.connect(actx.destination);src.start();
+    ambNode={src,lfo,gain:g};
+  }catch(e){}
+  updateEnvControls();
+}
+function setTheme(id){fTheme=id;S.set('sh_ft',id);const el=$('fenv');if(el){el.dataset.ft=id;fillParticles(el.querySelector('.fenv-fx'),id)}updateEnvControls();if(ts.ph==='idle')timerV()}
+function fillParticles(fx,id){
+  if(!fx)return;fx.innerHTML='';
+  if(id==='rain'){for(let i=0;i<32;i++){const p=document.createElement('i');p.className='fr';p.style.cssText=`left:${Math.random()*100}%;animation-delay:${-Math.random()*1.4}s;animation-duration:${.85+Math.random()*.5}s`;fx.append(p)}}
+  else{const cnt=id==='night'?36:18;for(let i=0;i<cnt;i++){const p=document.createElement('i');p.className='fp';const sz=id==='night'?(2+Math.random()*2.5):(4+Math.random()*4);p.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;animation-delay:${-Math.random()*7}s;animation-duration:${5+Math.random()*5}s`;fx.append(p)}}
+}
+function updateEnvControls(){
+  document.querySelectorAll('[data-ftb]').forEach(b=>b.classList.toggle('on',b.dataset.ftb===fTheme));
+  document.querySelectorAll('[data-fsb]').forEach(b=>b.classList.toggle('on',b.dataset.fsb===fSound));
+}
+function closeFocusEnv(){const e=$('fenv');if(e)e.remove();stopAudio()}
+function renderFocusEnv(){
+  let el=$('fenv');
+  if(!el){
+    el=document.createElement('div');el.id='fenv';el.className='fenv';el.dataset.ft=fTheme;
+    el.innerHTML=`<div class="fenv-fx"></div><div class="fenv-in">
+      <div class="fenv-top">${F_THEMES.map(t=>`<button type="button" class="fchip ${fTheme===t.id?'on':''}" data-ftb="${t.id}">${t.ic} ${t.n}</button>`).join('')}
+      ${F_SOUNDS.map(s=>`<button type="button" class="fchip ${fSound===s.id?'on':''}" data-fsb="${s.id}">${s.n}</button>`).join('')}</div>
+      <div id="duelHud"></div>
+      <div style="text-align:center"><div class="ring"><svg width="230" height="230"><circle cx="115" cy="115" r="100" fill="none" stroke-width="12"/><circle id="earc" cx="115" cy="115" r="100" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${RC}" style="transition:stroke-dashoffset .5s linear"/></svg><div class="t"><span id="etx"></span><small id="elbl" style="font-size:12px;font-weight:600;opacity:.82"></small></div></div>
+      <div class="strip"><div class="sg" style="flex:30"><i id="esg1"></i><span>تركيز 30 د</span></div><div class="sg brk" style="flex:5"><i id="esg2"></i><span>راحة</span></div></div>
+      <div class="dots" id="edots" style="margin:8px 0 6px"></div></div>
+      ${verseCard(ayah(dayIdx()+ts.n+3))}
+      <div><p style="font-size:12px;opacity:.78;text-align:center;margin:0 0 10px">⚠️ حافظ على بقائك هنا حتى تكتمل نصف الساعة وتُحتسب النقاط.</p><button class="btn alt w" id="eb2"></button></div>
+    </div>`;
+    document.body.append(el);
+    fillParticles(el.querySelector('.fenv-fx'),fTheme);
+    el.querySelectorAll('[data-ftb]').forEach(b=>b.onclick=()=>setTheme(b.dataset.ftb));
+    el.querySelectorAll('[data-fsb]').forEach(b=>b.onclick=()=>setSound(b.dataset.fsb));
+    $('eb2').onclick=()=>{if(duel)leaveDuel(false);resetAll(duel?'انسحبت من المواجهة':'')};
+  }
+  $('elbl').textContent=`المكافأة القادمة +${nextPts()} نقطة`;
+  $('edots').innerHTML=Array.from({length:BLOCK_MAX},(_,i)=>`<span class="${i<ts.n?'on':''}"></span>`).join('');
+  $('eb2').textContent=duel?'انسحاب وإنهاء المواجهة':'إنهاء الجلسة';
+  const dh=$('duelHud');
+  if(dh)dh.innerHTML=duel?`<div class="fenv-duel"><div class="row"><div class="grow"><b>⚔️ مواجهة مباشرة</b><div style="font-size:12px;opacity:.85">الخصم: ${esc(duel.oppName)} (${esc(duel.oppGrade)})</div></div><div style="text-align:end"><b id="duelT" style="color:#f3d77a;font-size:18px">${fmtSec(Math.max(0,Math.floor((Date.now()-duel.start)/1000)))}</b><div style="font-size:11px;opacity:.85" id="duelSt">${duel.oppAlive?'🟢 يركّز الآن':'🏆 انسحب!'}</div></div></div></div>`:'';
+}
 async function lock(on){try{if(on)wl=await navigator.wakeLock.request('screen');else if(wl){wl.release();wl=null}}catch(e){}}
-function begin(ph,d){ts.ph=ph;ts.end=Date.now()+d*1000;ts.last=Date.now();clearInterval(ts.iv);ts.iv=setInterval(tick,500);lock(ph==='focus');timerV()}
-function startFocus(){ensure();if(U.dT.b>=DAY_BLOCKS)return toast('وصلت حد المكافآت اليومي، أحسنت! عُد غداً');if(ts.n>=BLOCK_MAX)ts.n=0;begin('focus',FOCUS)}
-function resetAll(msg){clearInterval(ts.iv);ts.ph='idle';ts.n=0;lock(false);if(msg){pend=msg;if(!document.hidden){toast(msg);pend=''}}if(tab==='timer')timerV()}
-function focusDone(){clearInterval(ts.iv);lock(false);ensure();if(U.dT.b>=DAY_BLOCKS)return resetAll('وصلت حد المكافآت اليومي');const p=nextPts();ts.n++;U.dT.b++;award(p,25);ts.ph='done';celebrate({pts:p});if(tab==='timer')timerV()}
-function tick(){const n=Date.now();if(ts.ph==='focus'){if(n-ts.last>5000)return resetAll('توقفت الجلسة لأن الشاشة انقطعت. ابدأ من جديد');ts.last=n;if(tleft()<=0)return focusDone()}else if(ts.ph==='break'&&tleft()<=0){clearInterval(ts.iv);ts.ph='back';try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}toast('انتهت الراحة، جاهز للدورة التالية؟ 💪');return tab==='timer'&&timerV()}draw()}
-document.addEventListener("visibilitychange",()=>{if(document.hidden){if(ts.ph==="focus")resetAll("خرجت من التطبيق فتوقفت الجلسة. ابدأ من جديد");if(FB_BASE&&U&&S.get("sh_dirty")==="1"&&navigator.onLine!==false)push(false,true)}else{if(pend){toast(pend);pend=""}if(ts.ph==="break")tick()}});
-function draw(){const tx=$('tx');if(!tx)return;const ph=ts.ph,run=ph==='focus'||ph==='break',tot=ph==='break'?BREAK:FOCUS,l=run?tleft():ph==='idle'?FOCUS:0,pr=run?1-l/tot:ph==='idle'?0:1;
-tx.textContent=run||ph==='idle'?String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0'):'✓';
-const a=$('arc');a.style.strokeDashoffset=RC*(1-pr);a.style.stroke=ph==='break'?'var(--gold)':'var(--g)';
-$('sg1').style.width=(ph==='focus'?pr:ph==='idle'?0:1)*100+'%';$('sg2').style.width=(ph==='break'?pr:ph==='back'?1:0)*100+'%'}
+function begin(ph,d){ts.ph=ph;ts.end=Date.now()+d*1000;ts.last=Date.now();clearInterval(ts.iv);ts.iv=setInterval(tick,500);lock(ph==='focus');if(ph==='focus'){renderFocusEnv();if(fSound!=='none')setSound(fSound)}else closeFocusEnv();timerV()}
+function startFocus(fromDuel=false){ensure();if(!fromDuel&&U.dT.b>=DAY_BLOCKS)return toast('وصلت حد المكافآت اليومي، أحسنت! عُد غداً');if(ts.n>=BLOCK_MAX)ts.n=0;begin('focus',FOCUS)}
+function resetAll(msg){clearInterval(ts.iv);clearInterval(duelIv);ts.ph='idle';ts.n=0;duel=null;lock(false);closeFocusEnv();if(msg){pend=msg;if(!document.hidden){toast(msg);pend=''}}if(tab==='timer')timerV()}
+function focusDone(){
+  ensure();
+  if(duel){
+    const p=nextPts();
+    if(U.dT.b<DAY_BLOCKS){ts.n++;U.dT.b++;award(p,30);celebrate({pts:p,msg:'أنجزت 30 دقيقة في المواجهة!'})}
+    else{award(0,30);toast('أنجزت 30 دقيقة إضافية — واصل الصمود 🔥')}
+    if(ts.n>=BLOCK_MAX)ts.n=0;
+    begin('focus',FOCUS);return;
+  }
+  clearInterval(ts.iv);lock(false);closeFocusEnv();
+  if(U.dT.b>=DAY_BLOCKS)return resetAll('وصلت حد المكافآت اليومي');
+  const p=nextPts();ts.n++;U.dT.b++;award(p,30);ts.ph='done';celebrate({pts:p});if(tab==='timer')timerV()
+}
+function tick(){const n=Date.now();if(ts.ph==='focus'){if(n-ts.last>5000){if(duel)leaveDuel(false);return resetAll('توقفت الجلسة لأن الشاشة انقطعت. ابدأ من جديد')}ts.last=n;if(tleft()<=0)return focusDone()}else if(ts.ph==='break'&&tleft()<=0){clearInterval(ts.iv);ts.ph='back';try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}toast('انتهت الراحة، جاهز للدورة التالية؟ 💪');return tab==='timer'&&timerV()}draw()}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(ts.ph==="focus"){const hadD=!!duel;if(hadD)leaveDuel(true);resetAll(hadD?"خرجت من التطبيق فخسرت المواجهة وتوقفت الجلسة":"خرجت من التطبيق فتوقفت الجلسة. ابدأ من جديد")}if(FB_BASE&&U&&S.get("sh_dirty")==="1"&&navigator.onLine!==false)push(false,true)}else{if(pend){toast(pend);pend=""}if(ts.ph==="break")tick()}});
+function draw(){
+  const ph=ts.ph,run=ph==='focus'||ph==='break',tot=ph==='break'?BREAK:FOCUS,l=run?tleft():ph==='idle'?FOCUS:0,pr=run?1-l/tot:ph==='idle'?0:1;
+  const txt=run||ph==='idle'?fmtSec(l):'✓';
+  const tx=$('tx'),etx=$('etx');
+  if(tx){tx.textContent=txt;const a=$('arc');a.style.strokeDashoffset=RC*(1-pr);a.style.stroke=ph==='break'?'var(--gold)':'var(--g)';$('sg1').style.width=(ph==='focus'?pr:ph==='idle'?0:1)*100+'%';$('sg2').style.width=(ph==='break'?pr:ph==='back'?1:0)*100+'%'}
+  if(etx){etx.textContent=txt;const ea=$('earc');ea.style.strokeDashoffset=RC*(1-pr);$('esg1').style.width=pr*100+'%';$('esg2').style.width='0%';const dt=$('duelT');if(dt&&duel)dt.textContent=fmtSec(Math.max(0,Math.floor((Date.now()-duel.start)/1000)))}
+}
 function timerV(){
 if(tab!=='timer'||!$('v'))return;ensure();const ph=ts.ph;
-const lbl={idle:'جاهز للانطلاق',focus:`ركّز… المكافأة القادمة +${nextPts()} نقطة`,done:'أحسنت! أنجزت دورة تركيز كاملة',break:'استراحة: اشرب ماءً وتحرّك قليلاً',back:'انتهت الراحة'}[ph];
-const btns={idle:'<button class="btn w" id="b1">ابدأ التركيز 25 دقيقة</button>',focus:'<button class="btn alt w" id="b2">إنهاء الجلسة</button>',
+const lbl={idle:'جاهز للانطلاق',focus:`ركّز… المكافأة القادمة +${nextPts()} نقطة`,done:'أحسنت! أنجزت 30 دقيقة تركيز كاملة',break:'استراحة: اشرب ماءً وتحرّك قليلاً',back:'انتهت الراحة'}[ph];
+const btns={idle:'<button class="btn w" id="b1">ابدأ التركيز 30 دقيقة</button><button class="btn alt w" id="bdl" style="margin-top:8px">⚔️ مواجهة طالب آخر (منافسة مباشرة)</button>',focus:'<button class="btn alt w" id="b2">إنهاء الجلسة</button>',
 done:'<button class="btn w" id="b3">☕ خذ استراحة 5 دقائق</button><div class="row" style="margin-top:8px"><button class="btn alt grow" id="b4">تابع بدون راحة</button><button class="btn alt grow" id="b2">إنهاء</button></div>',
 break:'<button class="btn alt w" id="b4">تخطَّ الراحة وابدأ دورة جديدة</button>',
 back:`<button class="btn w" id="b4">ابدأ الدورة التالية (+${nextPts()} نقطة)</button><button class="btn alt w" id="b2" style="margin-top:8px">إنهاء الجلسة</button>`}[ph];
-v.innerHTML=`<div class="card" style="text-align:center"><div class="ring"><svg width="230" height="230"><circle cx="115" cy="115" r="100" fill="none" stroke="var(--ln)" stroke-width="12"/><circle id="arc" cx="115" cy="115" r="100" fill="none" stroke="var(--g)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${RC}" style="transition:stroke-dashoffset .5s linear"/></svg><div class="t"><span id="tx"></span></div></div>
-<div style="font-weight:700">${lbl}</div><div class="strip"><div class="sg" style="flex:25"><i id="sg1"></i><span>تركيز 25 د</span></div><div class="sg brk" style="flex:5"><i id="sg2"></i><span>راحة</span></div></div>
+v.innerHTML=`<div class="card" style="text-align:center">${ph==='idle'?`<div style="margin-bottom:8px"><div class="mu" style="margin-bottom:6px">اختر بيئة التركيز المفضلة</div><div class="chips" style="justify-content:center;margin-bottom:4px">${F_THEMES.map(t=>`<button class="chip ${fTheme===t.id?'on':''}" data-ftb="${t.id}">${t.ic} ${t.n}</button>`).join('')}</div></div>`:''}
+<div class="ring"><svg width="230" height="230"><circle cx="115" cy="115" r="100" fill="none" stroke="var(--ln)" stroke-width="12"/><circle id="arc" cx="115" cy="115" r="100" fill="none" stroke="var(--g)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${RC}" style="transition:stroke-dashoffset .5s linear"/></svg><div class="t"><span id="tx"></span></div></div>
+<div style="font-weight:700">${lbl}</div><div class="strip"><div class="sg" style="flex:30"><i id="sg1"></i><span>تركيز 30 د</span></div><div class="sg brk" style="flex:5"><i id="sg2"></i><span>راحة</span></div></div>
 <div class="dots" style="margin:8px 0 14px">${Array.from({length:BLOCK_MAX},(_,i)=>`<span class="${i<ts.n?'on':''}"></span>`).join('')}</div>${btns}
 ${ph==='focus'?'<p class="mu">⚠️ لا تغادر التطبيق أثناء التركيز، فالخروج يوقف الجلسة. أما وقت الراحة فيمكنك قضاؤه كما تشاء.</p>':''}</div>
 ${verseCard(ayah(dayIdx()+ts.n+3))}
-<div class="card"><b>نظام المكافآت</b><div class="mu" style="margin-top:6px">كل دورة = 25 د تركيز + 5 د راحة. الدورة 1: +20 • الثانية: +30 • الثالثة: +40 • الرابعة: +50 ... فكلما تتابعت دوراتك زادت نقاطك.</div><div class="mu" style="margin-top:6px">دورات اليوم: ${U.dT.b}/${DAY_BLOCKS}</div></div>`;
-draw();[['b1',startFocus],['b2',()=>resetAll()],['b3',()=>begin('break',BREAK)],['b4',startFocus]].forEach(([i,f])=>{const e=$(i);if(e)e.onclick=f})}
+<div class="card"><b>نظام المكافآت</b><div class="mu" style="margin-top:6px">كل نصف ساعة (30 د تركيز + 5 د راحة): الدورة 1: +20 • الثانية: +30 • الثالثة: +40 • الرابعة: +50 ... والفوز في المواجهة المباشرة يمنحك +35 نقطة إضافية.</div><div class="mu" style="margin-top:6px">دورات اليوم: ${U.dT.b}/${DAY_BLOCKS}</div></div>`;
+v.querySelectorAll('[data-ftb]').forEach(b=>b.onclick=()=>setTheme(b.dataset.ftb));
+draw();[['b1',()=>startFocus(false)],['b2',()=>{if(duel)leaveDuel(false);resetAll()}],['b3',()=>begin('break',BREAK)],['b4',()=>startFocus(false)],['bdl',startMatch]].forEach(([i,f])=>{const e=$(i);if(e)e.onclick=f})}
+/* ===== نظام المواجهة المباشرة (1 ضد 1) ===== */
+function leaveDuel(keepalive=false){
+  if(!duel)return;const d=duel;duel=null;clearInterval(duelIv);
+  db.patch(`duels/${d.id}/${d.my}`,{alive:false,leftAt:Date.now()},{keepalive}).catch(()=>{});
+}
+function enterDuel(dObj,myRole){
+  const oppRole=myRole==='p1'?'p2':'p1',opp=dObj[oppRole]||{name:'طالب',grade:''};
+  duel={id:dObj.id,my:myRole,opp:oppRole,oppName:opp.name,oppGrade:opp.grade,oppAlive:true,start:Date.now()};
+  tab='timer';shell();startFocus(true);toast(`بدأت المواجهة ضد ${opp.name}! ⚔️`);
+  clearInterval(duelIv);
+  duelIv=setInterval(async()=>{
+    if(!duel||ts.ph!=='focus')return clearInterval(duelIv);
+    try{
+      await db.patch(`duels/${duel.id}/${duel.my}`,{alive:true,beat:svNow()});
+      const d=await db.get(`duels/${duel.id}`);
+      if(!duel||!d)return;
+      const me=d[duel.my],o=d[duel.opp],srvNow=(me&&me.beat)||d.start||0,oBeat=(o&&o.beat)||d.start||0;
+      if(!o||o.alive===false||(d.status==='done'&&d.winner===U.k)||(srvNow&&oBeat&&srvNow-oBeat>22000)){
+        const sec=Math.max(0,Math.floor((Date.now()-duel.start)/1000)),bonus=sec>=60?35:15,oname=duel.oppName;
+        const wonId=duel.id;duel=null;clearInterval(duelIv);
+        db.patch(`duels/${wonId}`,{status:'done',winner:U.k}).catch(()=>{});
+        award(bonus,0);celebrate({pts:bonus,msg:'🏆 فزت في المواجهة!'});
+        toast(`صمدت أكثر من ${oname}! فزت بـ +${bonus} نقطة — يمكنك مواصلة جلستك`);
+        renderFocusEnv();
+      }
+    }catch(e){}
+  },4000);
+}
+async function startMatch(){
+  if(searchingQ||duel)return;
+  searchingQ=true;let sec=0,joined=false;
+  const s=sheet(`<h2>⚔️ مواجهة التركيز</h2><div style="text-align:center;padding:12px 0"><div style="font-size:38px">⏳</div><b id="mst">جاري البحث عن خصم من أي صف…</b><div class="mu" id="ms2" style="margin-top:6px">سيتم نقلكما معاً فور دخول طالب آخر</div></div>`);
+  const stop=()=>{searchingQ=false;clearInterval(matchIv);db.del("queue/"+U.k).catch(()=>{})};
+  s.onclick=e=>{if(e.target===s){stop();s.remove()}};
+  s.querySelector('#no').textContent='إلغاء البحث';
+  s.querySelector('#no').onclick=()=>{stop();s.remove()};
+  const step=async()=>{
+    if(!searchingQ||!document.body.contains(s))return stop();
+    const ms2=$('ms2');if(ms2)ms2.textContent=`وقت الانتظار: ${sec} ث • تأكد من بقائك هنا`;
+    try{
+      const meRes=!joined?(joined=true,await db.put("queue/"+U.k,{k:U.k,name:U.name,grade:U.grade,ts:svNow(),matchId:''})):await db.patch("queue/"+U.k,{k:U.k,name:U.name,grade:U.grade,ts:svNow()});
+      const Q=(await db.get("queue"))||{},mine=Q[U.k],refNow=(mine&&mine.ts)||(meRes&&meRes.ts)||Date.now();
+      if(mine&&mine.matchId){
+        const dObj=await db.get("duels/"+mine.matchId);
+        if(dObj&&dObj.status==='active'){stop();s.remove();return enterDuel(dObj,'p1')}
+      }
+      const opp=Object.values(Q).find(q=>q&&q.k&&q.k!==U.k&&!q.matchId&&refNow-(q.ts||0)<35000);
+      if(opp&&(!mine||!mine.matchId)&&U.k>opp.k){
+        const did='d_'+uid(),t0=svNow(),dObj={id:did,start:t0,status:'active',winner:'',p1:{k:opp.k,name:opp.name,grade:opp.grade,alive:true,beat:t0},p2:{k:U.k,name:U.name,grade:U.grade,alive:true,beat:t0}};
+        await db.put("duels/"+did,dObj);
+        await db.patch("queue/"+opp.k,{matchId:did,by:U.k,ts:t0});
+        await new Promise(r=>setTimeout(r,350));
+        const chk=await db.get("queue/"+opp.k);
+        if(chk&&chk.matchId===did&&chk.by===U.k){stop();s.remove();return enterDuel(dObj,'p2')}
+      }
+    }catch(e){
+      if(e&&(e.code==='denied'||e.status===401||e.status===403)){stop();s.remove();return toast('حدّث قواعد Firebase (Rules) بإضافة queue و duels لتفعيل المواجهة',true)}
+      if(e&&e.code==='offline'){stop();s.remove();return toast('لا يوجد اتصال بالإنترنت للمواجهة المباشرة',true)}
+    }
+  };
+  await step();
+  matchIv=setInterval(()=>{sec+=2;step()},2000);
+}
+/* ===== الشات الطلابي المدمج ===== */
+let chatRoom='school',chatIv=0,lastChatSend=0;
+function chatV(){
+  const s=sheet(`<h2>💬 دردشة الطلاب</h2><div class="chat-box"><div class="chips" style="margin-bottom:8px"><button class="chip ${chatRoom==='school'?'on':''}" data-cr="school">🏫 كل المدرسة</button><button class="chip ${chatRoom!=='school'?'on':''}" data-cr="sec">👥 شعبتي (${esc(U.grade)})</button></div><div class="chat-list" id="clist"><div class="mu" style="text-align:center;padding:24px">جاري تحميل الرسائل…</div></div><form id="cfrm" class="chat-bar"><input id="cmsg" maxlength="240" placeholder="اكتب رسالة لزملائك…"><button type="submit" class="btn s">إرسال</button></form></div>`);
+  const path=()=>chatRoom==='school'?'chat/school':'chat/sec_'+keyOf(U.grade);
+  const close=()=>{clearInterval(chatIv);s.remove()};
+  s.onclick=e=>{if(e.target===s)close()};s.querySelector('#no').onclick=close;
+  const load=async()=>{
+    const cl=$('clist');if(!cl||!document.body.contains(s))return clearInterval(chatIv);
+    try{
+      const raw=(await db.get(path()))||{};
+      const items=Object.entries(raw).filter(([,m])=>m&&m.text).map(([id,m])=>({id,...m})).sort((a,b)=>(a.ts||0)-(b.ts||0));
+      if(items.length>80)items.slice(0,items.length-60).forEach(x=>db.del(path()+'/'+x.id).catch(()=>{}));
+      const shown=items.slice(-50),atBot=cl.scrollHeight-cl.scrollTop-cl.clientHeight<50;
+      cl.innerHTML=shown.length?shown.map(m=>{const tm=m.ts?new Date(m.ts).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):'';return`<div class="msg ${m.k===U.k?'mine':''}"><div class="msg-h">${badge(TIERS.find(t=>t.k===m.rank)||TIERS[0],22)}<b class="grow">${esc(m.name)}</b><span class="mu">${esc(m.grade||'')} • ${tm}</span></div><div>${esc(m.text)}</div></div>`}).join(''):'<div class="mu" style="text-align:center;padding:24px">لا توجد رسائل بعد. ابدأ التحية لزملائك 👋</div>';
+      if(atBot||!cl.dataset.init){cl.scrollTop=cl.scrollHeight;cl.dataset.init='1'}
+    }catch(e){
+      const msg=e&&(e.code==='denied'||e.status===401||e.status===403)?'يرجى إضافة chat في قواعد Firebase (Rules) لتفعيل الشات.':e&&e.code==='offline'?'لا يوجد اتصال بالإنترنت لعرض الشات.':'تعذّر تحميل الرسائل.';
+      cl.innerHTML='<div class="mu" style="text-align:center;padding:20px">'+esc(msg)+'</div>';
+    }
+  };
+  s.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{chatRoom=b.dataset.cr;s.querySelectorAll('[data-cr]').forEach(x=>x.classList.toggle('on',x===b));const cl=$('clist');if(cl)delete cl.dataset.init;load()});
+  $('cfrm').onsubmit=async ev=>{
+    ev.preventDefault();const inp=$('cmsg'),txt=inp.value.trim();if(!txt)return;
+    if(Date.now()-lastChatSend<2000)return toast('انتظر لحظة قبل إرسال رسالة أخرى');
+    lastChatSend=Date.now();inp.value='';
+    const msg={k:U.k,name:U.name,grade:U.grade,rank:tier(U.points).k,text:txt.slice(0,240),ts:svNow()};
+    try{await db.put(path()+'/'+uid(),msg);await load()}catch(e){toast(e&&(e.code==='denied'||e.status===401||e.status===403)?'حدّث قواعد Firebase بإضافة chat لتفعيل الإرسال':'تعذّر إرسال الرسالة',true)}
+  };
+  load();clearInterval(chatIv);chatIv=setInterval(load,3000);
+}
 /* ===== الأهداف ===== */
 function addGoal(){sheet(`<h2>هدف جديد</h2><label>الهدف</label><input id="g1" placeholder="مثال: إنهاء مراجعة الكيمياء"><label>الخطوات الصغيرة (كل خطوة في سطر)</label><textarea id="g2" rows="4"></textarea><label>مكافأتي عند الإنجاز</label><input id="g3" placeholder="مثال: ساعة ألعاب">`,s=>{const q=x=>s.querySelector(x),st=q('#g2').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!q('#g1').value.trim()||!st.length)return false;U.goals.push({id:uid(),title:q('#g1').value.trim(),rw:q('#g3').value.trim(),steps:st.map(t=>({t,d:false}))});save();goalsV()})}
 function goalsV(){
@@ -305,7 +512,7 @@ v.innerHTML=`<div class="card" style="text-align:center"><div style="display:inl
 <div class="card stat"><div><b>${U.points}</b>إجمالي النقاط</div><div><b>${U.wk.pts}</b>نقاط الأسبوع</div><div><b>${fmt(U.min)}</b>وقت التركيز</div><div><b>${U.streak}</b>أيام متتالية</div><div><b>${U.tasks.filter(x=>x.done).length}</b>مهمة منجزة</div><div><b>${U.goals.length}</b>أهداف</div></div>
 <div class="card"><b>التصنيفات</b> <span class="mu">(اضغط على رتبة لمعاينة تأثيرها)</span>${TIERS.map(x=>`<div class="row ladder" data-p="${x.k}" style="margin-top:10px;opacity:${U.points>=x.min?1:.5}">${badge(x,44)}<b class="grow">${x.n}</b><span class="mu">${x.min} نقطة</span></div>`).join('')}</div><button class="btn alt w" id="out">تسجيل الخروج</button>`;
 document.querySelectorAll('[data-p]').forEach(r=>r.onclick=()=>rankUp(TIERS.find(t=>t.k===r.dataset.p),true));
-out.onclick=async()=>{out.disabled=true;if(FB_BASE&&S.get("sh_dirty")==="1")await push();clearTimeout(pushT);S.set("sh_session","");S.set("sh_cache","");S.set("sh_dirty","");U=null;authView()}}
+out.onclick=async()=>{out.disabled=true;clearInterval(chatIv);clearInterval(matchIv);clearInterval(duelIv);clearInterval(ts.iv);closeFocusEnv();if(FB_BASE&&S.get("sh_dirty")==="1")await push();clearTimeout(pushT);S.set("sh_session","");S.set("sh_cache","");S.set("sh_dirty","");U=null;authView()}}
 /* ===== التشغيل ===== */
 const app=document.getElementById("app");
 (async()=>{let c=null;try{c=JSON.parse(S.get("sh_cache")||"null")}catch(e){}
